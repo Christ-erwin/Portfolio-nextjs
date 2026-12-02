@@ -25,6 +25,7 @@ export default function PreFooter({ locale }: { locale: Locale }) {
       </p>
       <div className="flex gap-4 flex-wrap justify-center mt-2">
         <Link
+          prefetch
           href="/contact"
           className="inline-flex items-center gap-2 grad-bg text-white font-semibold px-8 py-3.5 rounded-full text-sm"
         >

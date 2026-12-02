@@ -5,9 +5,10 @@ import { pick, type Locale } from "@/lib/locale";
 export default function ProjectsSection1({ locale }: { locale: Locale }) {
   return (
     <PageHero
+      locale={locale}
+      stage="product"
       eyebrow={pick(locale, "Portfolio", "Portfolio")}
       priority
-      image="https://res.cloudinary.com/docanichi/image/upload/v1778835491/Frame_79c%CC%A72_l9zbwy.jpg"
       title={
         <>
           {pick(locale, "Work that speaks", "Un travail qui parle")}

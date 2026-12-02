@@ -5,6 +5,7 @@ import { pick, type Locale } from "@/lib/locale";
 export default function GrippleSection1({ locale }: { locale: Locale }) {
   return (
     <PageHero
+      locale={locale}
       eyebrow={pick(
         locale,
         "Personal Project · Social Media · Mobile App",

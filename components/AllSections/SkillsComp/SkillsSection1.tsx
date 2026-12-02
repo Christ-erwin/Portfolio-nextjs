@@ -5,9 +5,10 @@ import { pick, type Locale } from "@/lib/locale";
 export default function SkillsSection1({ locale }: { locale: Locale }) {
   return (
     <PageHero
+      locale={locale}
+      stage="layers"
       eyebrow={pick(locale, "Skills & Tools", "Compétences & outils")}
       priority
-      image="/images/Skills_Images/bg_Cover.jpg"
       title={
         <>
           {pick(locale, "My ", "Mon ")}

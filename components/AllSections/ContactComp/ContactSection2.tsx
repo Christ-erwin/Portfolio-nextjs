@@ -383,11 +383,11 @@ export default function ContactSection2({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="bg-black rounded-2xl p-6">
-            <p className="text-white font-semibold mb-1">
+          <div className="bg-brand-tint border border-brand/15 rounded-2xl p-6">
+            <p className="text-ink font-semibold mb-1">
               {pick(locale, "How I work", "Ma façon de travailler")}
             </p>
-            <ul className="text-white/70 text-sm flex flex-col gap-1.5">
+            <ul className="text-ink-muted text-sm flex flex-col gap-1.5">
               <li>
                 {pick(
                   locale,
@@ -405,8 +405,8 @@ export default function ContactSection2({ locale }: { locale: Locale }) {
               <li>Figma-native · Notion, Slack, Linear, Jira</li>
             </ul>
             <div className="mt-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 motion-safe:animate-pulse" />
-              <span className="text-green-300 text-xs font-medium">
+              <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse" />
+              <span className="text-green-700 text-xs font-medium">
                 {pick(locale, "Available for new projects", "Disponible pour de nouveaux projets")}
               </span>
             </div>

@@ -33,12 +33,12 @@ export default function SiteCredit({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section className="w-full bg-black px-6 py-16">
+    <section className="w-full bg-surface-sunken px-6 py-20">
       <div className="max-w-4xl mx-auto">
-        <p className="section-tag !text-white/70">
+        <p className="section-tag">
           {pick(locale, "About this site", "À propos de ce site")}
         </p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white max-w-xl leading-tight">
+        <h2 className="text-2xl md:text-4xl font-semibold tracking-tight text-ink max-w-2xl leading-tight">
           {pick(
             locale,
             "The portfolio is the case study —",
@@ -50,9 +50,9 @@ export default function SiteCredit({ locale }: { locale: Locale }) {
         </h2>
         <ul className="mt-6 grid sm:grid-cols-3 gap-4">
           {points.map(({ icon: Icon, text }) => (
-            <li key={text} className="rounded-2xl border border-white/15 p-5">
-              <Icon className="w-5 h-5 text-white/80 mb-3" aria-hidden="true" />
-              <p className="text-sm text-white/70 leading-relaxed">{text}</p>
+            <li key={text} className="rounded-2xl border border-line bg-surface p-5">
+              <Icon className="w-5 h-5 text-brand mb-3" aria-hidden="true" />
+              <p className="text-sm text-ink-muted leading-relaxed">{text}</p>
             </li>
           ))}
         </ul>
@@ -60,7 +60,7 @@ export default function SiteCredit({ locale }: { locale: Locale }) {
           href={REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:opacity-80 transition-opacity"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-brand transition-colors"
         >
           <LuGithub className="w-4 h-4" aria-hidden="true" />
           {pick(locale, "See my code on GitHub", "Voir mon code sur GitHub")}

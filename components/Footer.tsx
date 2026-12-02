@@ -26,17 +26,17 @@ const socials = [
 
 export default function Footer({ locale }: { locale: Locale }) {
   return (
-    <footer className="w-full bg-black px-6 py-10">
+    <footer className="w-full border-t border-line bg-surface-alt px-6 py-10">
       <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-6">
-        <Link href="/" className="text-white font-bold text-lg">
+        <Link href="/" className="text-ink font-bold text-lg">
           CE<span className="grad-text">.FRAM</span>
         </Link>
-        <p className="text-white/70 text-sm flex flex-wrap items-center justify-center gap-x-2">
+        <p className="text-ink-subtle text-sm flex flex-wrap items-center justify-center gap-x-2">
           <span>
             © {new Date().getFullYear()} Christ Erwin Fram.{" "}
             {pick(locale, "All rights reserved.", "Tous droits réservés.")}
           </span>
-          <Link href="/legal" className="underline hover:text-white transition-colors">
+          <Link href="/legal" className="underline hover:text-ink transition-colors">
             {pick(locale, "Privacy", "Confidentialité")}
           </Link>
         </p>
@@ -54,7 +54,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                     "opens in a new tab",
                     "ouvre un nouvel onglet"
                   )})`}
-                  className="flex items-center justify-center w-11 h-11 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors duration-200"
+                  className="flex items-center justify-center w-11 h-11 rounded-full text-ink-subtle hover:text-ink hover:bg-ink/5 transition-colors duration-200"
                 >
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </a>

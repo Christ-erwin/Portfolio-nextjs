@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useScroll } from "framer-motion";
 import { LuArrowLeft } from "react-icons/lu";
 import { pick, type Locale } from "@/lib/locale";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { setScrollLocked } from "@/components/SmoothScroll";
 
 const links = (locale: Locale) => [
   { href: "/", label: pick(locale, "Home", "Accueil") },
@@ -32,6 +34,8 @@ export default function Menu({ locale }: { locale: Locale }) {
   const navLinks = links(locale);
 
   const showBackButton = showBackButtonOn.includes(pathname);
+  // Reading progress on case studies
+  const { scrollYProgress } = useScroll();
 
   const isActive = useCallback(
     (href: string) =>
@@ -66,23 +70,28 @@ export default function Menu({ locale }: { locale: Locale }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    setScrollLocked(true);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      setScrollLocked(false);
     };
   }, [open]);
 
   return (
     <nav
       aria-label={pick(locale, "Primary", "Principale")}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled || open
-          ? "bg-white/90 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 px-3 pt-3"
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div
+        className={`max-w-6xl mx-auto pl-3 pr-3 md:pr-2 h-14 flex items-center justify-between rounded-full border transition-[background-color,box-shadow,border-color] duration-300 ${
+          scrolled || open
+            ? "bg-white/80 border-black/5 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(15,15,18,0.25)]"
+            : "bg-white/90 border-white/60 backdrop-blur-md"
+        }`}
+      >
         <Link
+          prefetch
           href="/"
           aria-label={pick(locale, "Christ Erwin Fram — home", "Christ Erwin Fram — accueil")}
           className="flex items-center"
@@ -92,7 +101,7 @@ export default function Menu({ locale }: { locale: Locale }) {
             alt="Christ Erwin Fram"
             width={132}
             height={40}
-            className="h-10 w-auto"
+            className="h-9 w-auto"
           />
         </Link>
 
@@ -100,6 +109,7 @@ export default function Menu({ locale }: { locale: Locale }) {
         <div className="hidden md:flex items-center gap-2">
           {navLinks.map((l) => (
             <Link
+              prefetch
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
@@ -114,6 +124,7 @@ export default function Menu({ locale }: { locale: Locale }) {
           ))}
           <LanguageSwitcher locale={locale} className="ml-2" />
           <Link
+            prefetch
             href="/contact"
             className="ml-1 text-sm font-semibold text-white grad-bg px-5 py-2.5 rounded-full"
           >
@@ -157,6 +168,14 @@ export default function Menu({ locale }: { locale: Locale }) {
         </div>
       </div>
 
+      {showBackButton && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: scrollYProgress }}
+          className="fixed inset-x-0 top-0 h-[3px] origin-left grad-bg"
+        />
+      )}
+
       {/* Back button (case-study pages) */}
       {showBackButton && (
         <div className="max-w-6xl mx-auto px-6">
@@ -180,10 +199,11 @@ export default function Menu({ locale }: { locale: Locale }) {
         <div
           id="mobile-menu"
           ref={panelRef}
-          className="md:hidden bg-white border-t border-line px-6 py-4 flex flex-col gap-1"
+          className="md:hidden mt-2 max-w-6xl mx-auto rounded-3xl bg-white/95 backdrop-blur-xl border border-black/5 shadow-xl px-6 py-4 flex flex-col gap-1"
         >
           {navLinks.map((l) => (
             <Link
+              prefetch
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
@@ -195,6 +215,7 @@ export default function Menu({ locale }: { locale: Locale }) {
             </Link>
           ))}
           <Link
+            prefetch
             href="/contact"
             className="mt-2 text-sm font-semibold text-white grad-bg px-5 py-3 rounded-full inline-block text-center"
           >

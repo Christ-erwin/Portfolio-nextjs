@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomeLinkPage() {
   const locale = await getLocale();
   return (
-    <div className="flex flex-col">
+    <div className="reveal-blocks flex flex-col">
       <HomeLinkSection1 locale={locale} />
       <HomeLinkSection2 locale={locale} />
       <PreFooter locale={locale} />

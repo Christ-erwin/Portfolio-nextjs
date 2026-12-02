@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WavePage() {
   const locale = await getLocale();
   return (
-    <div className="flex flex-col">
+    <div className="reveal-blocks flex flex-col">
       <WaveSection1 locale={locale} />
       <WaveSection2 locale={locale} />
       <PreFooter locale={locale} />

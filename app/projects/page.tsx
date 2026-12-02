@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ProjectsSection1 from "@/components/AllSections/ProjectsComp/ProjectsSection1";
 import ProjectsSection2 from "@/components/AllSections/ProjectsComp/ProjectsSection2";
-import ClientWork from "@/components/ClientWork";
 import PreFooter from "@/components/PreFooter";
 import { getLocale } from "@/lib/locale.server";
 import { pick } from "@/lib/locale";
@@ -24,10 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProjectsPage() {
   const locale = await getLocale();
   return (
-    <div className="flex flex-col">
+    <div className="reveal-blocks flex flex-col">
       <ProjectsSection1 locale={locale} />
       <ProjectsSection2 locale={locale} />
-      <ClientWork locale={locale} />
       <PreFooter locale={locale} />
     </div>
   );

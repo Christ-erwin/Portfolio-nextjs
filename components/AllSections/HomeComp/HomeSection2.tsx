@@ -11,6 +11,8 @@ import {
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import { pick, type Locale } from "@/lib/locale";
+import Tilt from "@/components/ui/Tilt";
+import Reveal from "@/components/ui/Reveal";
 
 const socials = [
   {
@@ -67,11 +69,11 @@ export default function HomeSection2({ locale }: { locale: Locale }) {
     },
     {
       icon: LuCodeXml,
-      title: pick(locale, "Frontend Dev", "Développement Frontend"),
+      title: pick(locale, "Full-Stack Dev", "Développement Full-Stack"),
       desc: pick(
         locale,
-        "React Native, React JS, Tailwind — I implement designs with precision and speed.",
-        "React Native, React JS, Tailwind — j'implémente les designs avec précision et rapidité."
+        "From interface to API and database: React Native and Next.js on the front, NestJS and Supabase on the back.",
+        "De l'interface à l'API et à la base de données : React Native et Next.js côté front, NestJS et Supabase côté back."
       ),
     },
     {
@@ -86,37 +88,44 @@ export default function HomeSection2({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section className="w-full bg-surface-alt py-20 px-6">
+    <section className="w-full bg-surface py-24 md:py-32 px-6">
       <div className="max-w-6xl mx-auto flex flex-col gap-20">
         {/* Services */}
         <div>
-          <p className="section-tag">{pick(locale, "What I do", "Ce que je fais")}</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-ink mb-10 max-w-lg">
-            {pick(locale, "Design that's beautiful", "Un design à la fois beau")}
-            <br />
-            {pick(locale, "and ", "et ")}
-            <span className="grad-text">
-              {pick(locale, "buildable", "réalisable")}
-            </span>
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((s) => {
+          <Reveal>
+            <p className="section-tag">{pick(locale, "What I do", "Ce que je fais")}</p>
+            <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-ink mb-12 max-w-2xl leading-[1.1]">
+              {pick(locale, "Design that's beautiful", "Un design à la fois beau")}{" "}
+              {pick(locale, "and ", "et ")}
+              <span className="grad-text">
+                {pick(locale, "buildable", "réalisable")}
+              </span>
+            </h2>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {services.map((s, i) => {
               const Icon = s.icon;
               return (
-                <div
-                  key={s.title}
-                  className="bg-surface rounded-2xl p-6 border border-line hover:shadow-md transition-shadow duration-300"
-                >
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-brand-tint text-brand mb-4">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <p className="font-semibold text-ink text-base mb-2">
-                    {s.title}
-                  </p>
-                  <p className="text-ink-muted text-sm leading-relaxed">
-                    {s.desc}
-                  </p>
-                </div>
+                <Reveal key={s.title} delay={i * 0.08} className="h-full">
+                  <Tilt className="h-full rounded-2xl">
+                    <div className="relative h-full bg-surface rounded-2xl p-6 border border-line shadow-[0_1px_0_rgba(15,15,18,0.04)] hover:shadow-[0_24px_48px_-24px_rgba(95,20,171,0.35)] transition-shadow duration-300">
+                      <div className="flex items-center justify-between mb-8">
+                        <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-brand-tint text-brand">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-xs text-ink-subtle">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <p className="font-semibold text-ink text-lg mb-2">
+                        {s.title}
+                      </p>
+                      <p className="text-ink-muted text-sm leading-relaxed">
+                        {s.desc}
+                      </p>
+                    </div>
+                  </Tilt>
+                </Reveal>
               );
             })}
           </div>

@@ -16,6 +16,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Pages are dynamic (locale cookie), so keep visited/prefetched payloads in
+    // the client router cache: back-and-forth navigation is then instant.
+    staleTimes: { dynamic: 60, static: 300 },
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },

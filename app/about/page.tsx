@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const locale = await getLocale();
   return (
-    <div className="flex flex-col">
+    <div className="reveal-blocks flex flex-col">
       <AboutSection1 locale={locale} />
       <AboutSection2 locale={locale} />
       <PreFooter locale={locale} />

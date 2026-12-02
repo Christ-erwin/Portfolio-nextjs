@@ -5,6 +5,7 @@ import { pick, type Locale } from "@/lib/locale";
 export default function WaveSection1({ locale }: { locale: Locale }) {
   return (
     <PageHero
+      locale={locale}
       badge={pick(locale, "Concept redesign", "Concept de refonte")}
       eyebrow={pick(
         locale,
